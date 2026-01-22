@@ -1,0 +1,33 @@
+<div id="<%= dom_id(message) %>" class="flex gap-3 px-3 py-3 rounded-md hover:bg-gray-100 dark:hover:bg-gray-800 transition items-start">
+
+  <!-- User avatar / inicial -->
+  <div class="w-10 h-10 rounded-full bg-purple-600 flex items-center justify-center text-white font-semibold text-sm flex-shrink-0">
+    <%= message.user.name.first.upcase %>
+  </div>
+
+  <!-- Message content -->
+  <div class="flex-1">
+    <div class="flex items-center gap-2 mb-1">
+      <span class="font-medium text-gray-900 dark:text-gray-100">
+        <%= message.user.name %>
+      </span>
+      <span class="text-xs text-gray-500 dark:text-gray-400">
+        <%= message.created_at.strftime("%H:%M") %>
+      </span>
+    </div>
+
+    <p class="text-gray-800 dark:text-gray-200 text-sm">
+      <%= message.content %>
+    </p>
+  </div>
+
+  <!-- Delete button -->
+  <%= link_to chat_message_path(message.chat, message),
+        data: { turbo_method: :delete },
+        class: "flex items-center justify-center text-red-500 hover:text-red-700 font-bold text-sm px-2 py-1 rounded transition" do %>
+    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+    </svg>
+  <% end %>
+
+</div>

@@ -1,0 +1,62 @@
+<div class="max-w-3xl mx-auto px-4 py-8">
+
+  <!-- Header -->
+  <div class="flex justify-between items-center mb-6">
+    <h1 class="text-3xl font-bold text-gray-900 dark:text-gray-100">
+      Mi chat
+    </h1>
+
+    <%= link_to destroy_user_session_path,
+          data: { turbo_method: :delete },
+          class: "flex items-center gap-2 bg-amber-500 hover:bg-amber-600 text-white font-semibold px-3 py-1 rounded-md transition" do %>
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7"/>
+      </svg>
+      Cerrar sesión
+    <% end %>
+  </div>
+
+  <!-- Welcome message -->
+  <p class="text-lg text-gray-700 dark:text-gray-300 mb-6 text-center">
+    Hola, <span class="font-semibold text-gray-900 dark:text-white"><%= @user.name %></span> 👋
+  </p>
+
+  <!-- Chat groups header -->
+  <div class="flex justify-between items-center mb-4">
+    <p class="text-lg font-bold text-emerald-800 dark:text-emerald-400">Grupos:</p>
+
+    <%= link_to new_chat_path,
+          class: "inline-flex items-center gap-2 px-4 py-2 bg-green-500 hover:bg-green-600 text-white font-semibold rounded-md transition" do %>
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+      </svg>
+      Crear sala
+    <% end %>
+  </div>
+
+  <!-- Chat list -->
+  <ul class="space-y-3">
+    <% @chats.each do |chat| %>
+      <li class="flex justify-between items-center px-4 py-3 bg-gray-50 dark:bg-gray-800 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg shadow-sm transition transform hover:scale-[1.01]">
+
+        <%= link_to chat_path(chat),
+              class: "font-medium text-blue-800 dark:text-blue-400 hover:underline" do %>
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 inline mr-2 text-blue-600 dark:text-blue-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16h6"/>
+          </svg>
+          <%= chat.name.upcase %>
+        <% end %>
+
+        <%= link_to chat_path(chat),
+              data: { turbo_method: :delete },
+              class: "flex items-center gap-1 text-red-500 hover:text-red-700 font-bold px-2 py-1 rounded transition" do %>
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        <% end %>
+
+      </li>
+    <% end %>
+  </ul>
+
+</div>

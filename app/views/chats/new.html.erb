@@ -1,0 +1,54 @@
+<div class="min-h-screen flex items-center justify-center bg-gray-100">
+  <div class="w-full max-w-md bg-white rounded-xl shadow-md border border-gray-200">
+
+    <!-- Header -->
+    <div class="px-6 py-4 border-b border-gray-200">
+      <h1 class="text-lg font-semibold text-gray-900">
+        Crear un canal
+      </h1>
+      <p class="text-sm text-gray-500 mt-1">
+        Los canales son donde tu equipo se comunica.
+      </p>
+    </div>
+
+    <!-- Form -->
+    <div class="px-6 py-5">
+      <%= form_with(model: @chat, class: "space-y-5") do |form| %>
+
+        <div>
+          <%= form.label :name,
+            "Nombre del canal",
+            class: "block text-sm font-medium text-gray-700 mb-1" %>
+
+          <div class="flex items-center rounded-md border border-gray-300 focus-within:ring-2 focus-within:ring-purple-500">
+            <span class="px-3 text-gray-400 text-sm">#</span>
+
+            <%= form.text_field :name,
+              class: "flex-1 border-0 bg-transparent px-2 py-2 text-gray-900
+                     focus:outline-none focus:ring-0",
+              placeholder: "general" %>
+          </div>
+
+          <p class="text-xs text-gray-500 mt-1">
+            Usá minúsculas, sin espacios ni símbolos.
+          </p>
+        </div>
+
+        <!-- Actions -->
+        <div class="flex justify-end gap-3 pt-4 border-t border-gray-200">
+          <%= link_to "Cancelar",
+            chats_path,
+            class: "px-4 py-2 rounded-md text-sm font-medium text-gray-700
+                   hover:bg-gray-100 transition" %>
+
+          <%= form.submit "Crear canal",
+            class: "px-4 py-2 rounded-md text-sm font-medium text-white
+                   bg-purple-600 hover:bg-purple-700 transition
+                   focus:outline-none focus:ring-2 focus:ring-purple-500
+                   cursor-pointer" %>
+        </div>
+
+      <% end %>
+    </div>
+  </div>
+</div>
